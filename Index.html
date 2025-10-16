@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binaural Beat Study - 400Hz/440Hz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        .content {
+            padding: 40px 20px;
+        }
+        .study-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        .study-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .study-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .player-section {
+            background: white;
+            border: 2px solid #eee;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .player-title {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #e8eaf6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .info-box p {
+            color: #555;
+            margin: 5px 0;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        button.stop {
+            background: #e74c3c;
+        }
+        button.stop:hover {
+            background: #c0392b;
+        }
+        .status {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 20px;
+        }
+        .time-display {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 12px;
+        }
+        .benefits {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .benefits h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .benefits ul {
+            list-style: none;
+            color: #555;
+        }
+        .benefits li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎧 Binaural Beat Study</h1>
+            <p>Experience 400Hz & 440Hz Binaural Frequencies</p>
+        </div>
+        
+        <div class="content">
+            <div class="study-info">
+                <h2>About This Study</h2>
+                <p>Binaural beats are created when two slightly different frequencies are played separately into each ear. This session plays 400 Hz in your left ear and 440 Hz in your right ear, creating a binaural beat frequency of 40 Hz.</p>
+                <p>Research suggests that listening to binaural beats may help with relaxation, focus, and meditation. This 10-minute session is designed for optimal experience with headphones.</p>
+            </div>
+
+            <div class="benefits">
+                <h3>Potential Benefits</h3>
+                <ul>
+                    <li>Enhanced focus and concentration</li>
+                    <li>Relaxation and stress relief</li>
+                    <li>Improved meditation practice</li>
+                    <li>Cognitive enhancement</li>
+                    <li>Better sleep quality</li>
+                </ul>
+            </div>
+
+            <div class="player-section">
+                <div class="player-title">🎵 Binaural Beat Player</div>
+                
+                <div class="info-box">
+                    <p><strong>Left Ear:</strong> 400 Hz</p>
+                    <p><strong>Right Ear:</strong> 440 Hz</p>
+                    <p><strong>Duration:</strong> 10 minutes</p>
+                    <p style="margin-top: 10px; font-style: italic;">Best experienced with headphones 🎧</p>
+                </div>
+                
+                <div class="controls">
+                    <button id="playBtn" onclick="startAudio()">▶ Play</button>
+                    <button id="stopBtn" class="stop" onclick="stopAudio()" style="display: none;">⏹ Stop</button>
+                </div>
+                
+                <div class="status" id="status"></div>
+                <div class="time-display" id="timeDisplay">0:00 / 10:00</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>This is for educational and entertainment purposes. Consult a healthcare professional before using for therapeutic purposes.</p>
+        </div>
+    </div>
+
+    <script>
+        let audioContext = null;
+        let oscillatorLeft = null;
+        let oscillatorRight = null;
+        let gainNode = null;
+        let startTime = 0;
+        let pausedTime = 0;
+        let isPlaying = false;
+        const duration = 10 * 60; // 10 minutes in seconds
+        let animationId = null;
+
+        function startAudio() {
+            if (isPlaying) return;
+            
+            // Create audio context on first play
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            // Resume context if suspended
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            // Create oscillators and gain node
+            oscillatorLeft = audioContext.createOscillator();
+            oscillatorRight = audioContext.createOscillator();
+            gainNode = audioContext.createGain();
+            
+            // Set frequencies
+            oscillatorLeft.frequency.value = 400;
+            oscillatorRight.frequency.value = 440;
+            
+            // Set volume
+            gainNode.gain.value = 0.3;
+            
+            // Create separate channels for stereo effect
+            const leftGain = audioContext.createGain();
+            const rightGain = audioContext.createGain();
+            const merger = audioContext.createChannelMerger(2);
+            
+            oscillatorLeft.connect(leftGain);
+            oscillatorRight.connect(rightGain);
+            
+            leftGain.connect(merger, 0, 0);
+            rightGain.connect(merger, 0, 1);
+            
+            merger.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            // Start oscillators
+            oscillatorLeft.start();
+            oscillatorRight.start();
+            
+            // Track time
+            startTime = audioContext.currentTime - pausedTime;
+            isPlaying = true;
+            
+            document.getElementById('playBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'block';
+            document.getElementById('status').textContent = '▶ Playing...';
+            
+            // Update display
+            updateDisplay();
+        }
+
+        function stopAudio() {
+            if (!isPlaying) return;
+            
+            oscillatorLeft.stop();
+            oscillatorRight.stop();
+            
+            isPlaying = false;
+            pausedTime = 0;
+            
+            document.getElementById('playBtn').style.display = 'block';
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('status').textContent = 'Stopped';
+            document.getElementById('timeDisplay').textContent = '0:00 / 10:00';
+            document.getElementById('progressFill').style.width = '0%';
+            
+            cancelAnimationFrame(animationId);
+        }
+
+        function updateDisplay() {
+            if (!isPlaying) return;
+            
+            const elapsed = audioContext.currentTime - startTime;
+            
+            if (elapsed >= duration) {
+                stopAudio();
+                document.getElementById('status').textContent = '✓ Finished!';
+                return;
+            }
+            
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = Math.floor(elapsed % 60);
+            const displayTime = `${minutes}:${seconds.toString().padStart(2, '0')} / 10:00`;
+            
+            document.getElementById('timeDisplay').textContent = displayTime;
+            
+            const progress = (elapsed / duration) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            animationId = requestAnimationFrame(updateDisplay);
+        }
+    </script>
+</body>
+</html>
